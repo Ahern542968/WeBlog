@@ -1,23 +1,23 @@
 import axios from "@/axios"
 
 export function addTags(data) {
-    return axios.post("/admin/tag/add", data)
+    return axios.post("/admin/tags", data)
 }
 
 export function getTagPageList(data) {
-    return axios.post("/admin/tag/list", data)
+    return axios.get("/admin/tags/list", { params: data })
 }
 
 export function deleteTag(tagId) {
-    return axios.post("/admin/tag/delete", {tagId})
+    return axios.delete("/admin/tags", { data: { id: tagId } })
 }
 
 export function selectTags(key) {
-    return axios.post("/admin/tag/search", {key})
+    return axios.get("/admin/tags/list", { params: { name: key } })
 }
 
 export function getTagSelect() {
-    return axios.post("/admin/tag/select/list")
+    return axios.get("/admin/tags")
 }
 
 

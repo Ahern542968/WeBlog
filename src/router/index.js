@@ -1,4 +1,4 @@
-import {createRouter, createWebHashHistory} from 'vue-router';
+import {createRouter, createWebHashHistory, createWebHistory } from 'vue-router';
 import AdminIndex from '@/pages/admin/index.vue';
 import NotFound from '@/pages/404.vue';
 import AdminLogin from '@/pages/admin/login.vue';
@@ -9,12 +9,12 @@ import AdminTagList from '@/pages/admin/tag-list.vue'
 
 const routes = [
     {
-        path: '/blog/login',
+        path: '/login',
         component: AdminLogin,
         meta: {title: '登录页'}
     },
     {
-        path: '/blog/admin',
+        path: '/admin',
         component: Admin,
         children: [
             {path: '', component: AdminIndex, meta: {title: '仪表盘'}},
@@ -24,7 +24,7 @@ const routes = [
     },
     // 404 必须放最后
     {
-        path: '/blog/:pathMatch(.*)*',
+        path: '/:pathMatch(.*)*',
         name: 'NotFound',
         component: NotFound
     }
@@ -33,7 +33,8 @@ const routes = [
 
 const router = createRouter({
     // 4. 内部提供了 history 模式的实现。为了简单起见，我们在这里使用 hash 模式。
-    history: createWebHashHistory(''),
+    // history: createWebHashHistory(''),
+    history: createWebHistory(''),
     routes, // `routes: routes` 的缩写
 })
 
